@@ -52,6 +52,61 @@ tweeks-oss-extension/
     └── copilot-instructions.md # Development guidelines
 ```
 
+### Different Execution Context
+
+The background service worker runs in a separate JavaScript context from:
+
+- Popup - Runs in extension popup window
+- Content Scripts - Run in web page context
+
+### Service Worker Lifecycle
+
+Unlike traditional background pages, Manifest V3 uses service workers that are:
+
+- Event-driven - Only active when needed
+- Non-persistent - Can be terminated and restarted
+- Isolated - Cannot access DOM directly
+
+### Security & Permissions
+
+Background scripts have different permission levels:
+
+- Full access to Chrome extension APIs
+- Cannot access web page content directly
+- Act as a secure intermediary
+
+
+```
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│   Popup UI      │◄──►│  Background SW   │◄──►│  Content Script │
+│  (popup.ts)     │    │  (background.ts) │    │  (content.ts)   │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+        │                       │                       │
+        ▼                       ▼                       ▼
+   User Interface         Extension APIs           Web Page DOM
+   - Settings UI          - Storage                - Element analysis
+   - Action buttons       - Notifications          - Page interaction
+   - Status display       - Context menus          - Visual effects
+```
+
+### Why Separate Background Script?
+
+When you click "Analyze Current Page" in your popup:
+
+1. Popup → Sends message to Content Script (via tabs API)
+2. Content Script → Analyzes page and sends results to Background
+3. Background → Stores analysis data, shows notification, updates badge
+4. Background → Can forward results back to Popup if still open
+
+Without the background service worker, you'd lose the ability to:
+
+- Persist data when popup closes
+- Show notifications
+- Update the extension badge
+- Handle browser events
+- Maintain state across browser sessions
+
+
 ## Development Setup
 
 ### Prerequisites
