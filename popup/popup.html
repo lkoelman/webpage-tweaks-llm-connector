@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tweeks OSS Extension</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Tweeks OSS Extension</h1>
+        <p class="version">v1.0.0</p>
+      </header>
+
+      <main>
+        <div class="section">
+          <h2>Quick Actions</h2>
+          <button id="analyzePageBtn" class="action-btn primary">Analyze Current Page</button>
+          <button id="toggleFeatureBtn" class="action-btn">Toggle Feature</button>
+        </div>
+
+        <div class="section">
+          <h2>Settings</h2>
+          <div class="setting-item">
+            <label for="enableNotifications">Enable Notifications</label>
+            <input type="checkbox" id="enableNotifications" />
+          </div>
+          <div class="setting-item">
+            <label for="autoMode">Auto Mode</label>
+            <input type="checkbox" id="autoMode" />
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Status</h2>
+          <div id="status" class="status-display">Ready</div>
+        </div>
+      </main>
+
+      <footer>
+        <button id="settingsBtn" class="link-btn">Advanced Settings</button>
+        <button id="helpBtn" class="link-btn">Help</button>
+      </footer>
+    </div>
+
+    <script src="../dist/popup/popup.js"></script>
+  </body>
+</html>

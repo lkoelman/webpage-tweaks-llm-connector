@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Extension",
+      "type": "shell",
+      "command": "npm run build",
+      "problemMatcher": ["$tsc", "$eslint-stylish"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Build TypeScript (Dev)",
+      "type": "shell",
+      "command": "npm run build:dev",
+      "problemMatcher": "$tsc",
+      "group": "build"
+    },
+    {
+      "label": "Watch TypeScript",
+      "type": "shell",
+      "command": "npm run watch",
+      "problemMatcher": "$tsc-watch",
+      "group": "build",
+      "isBackground": true
+    },
+    {
+      "label": "Package Extension",
+      "type": "shell",
+      "command": "npm run pack",
+      "problemMatcher": [],
+      "group": "build",
+      "dependsOn": "Build Extension"
+    },
+    {
+      "label": "Lint & Fix",
+      "type": "shell",
+      "command": "npm run lint:fix",
+      "problemMatcher": "$eslint-stylish",
+      "group": "build"
+    },
+    {
+      "label": "Format Code",
+      "type": "shell",
+      "command": "npm run format",
+      "problemMatcher": [],
+      "group": "build"
+    }
+  ]
+}

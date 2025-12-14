@@ -1,0 +1,83 @@
+/* Content Script Styles */
+/* These styles are injected into web pages */
+
+/* Extension indicator styles */
+#tweeks-extension-indicator {
+  position: fixed !important;
+  bottom: 20px !important;
+  left: 20px !important;
+  width: 8px !important;
+  height: 8px !important;
+  background: #007acc !important;
+  border-radius: 50% !important;
+  z-index: 9999 !important;
+  opacity: 0.7 !important;
+  transition: opacity 0.3s ease !important;
+  pointer-events: none !important;
+}
+
+/* Feature highlight styles */
+.tweeks-highlight {
+  outline: 2px solid #007acc !important;
+  outline-offset: 2px !important;
+  transition: outline 0.2s ease !important;
+}
+
+/* Info panel styles */
+.tweeks-info-panel {
+  position: fixed !important;
+  top: 20px !important;
+  right: 20px !important;
+  background: white !important;
+  border: 1px solid #ccc !important;
+  border-radius: 8px !important;
+  padding: 16px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  z-index: 10000 !important;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif !important;
+  font-size: 14px !important;
+  max-width: 300px !important;
+  color: #333 !important;
+}
+
+.tweeks-info-panel h3 {
+  margin: 0 0 8px 0 !important;
+  color: #333 !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
+
+.tweeks-info-panel p {
+  margin: 4px 0 !important;
+  color: #666 !important;
+  line-height: 1.4 !important;
+}
+
+.tweeks-info-panel strong {
+  color: #333 !important;
+}
+
+/* Dark mode support for injected elements */
+@media (prefers-color-scheme: dark) {
+  .tweeks-info-panel {
+    background: #2d2d30 !important;
+    border-color: #464647 !important;
+    color: #ffffff !important;
+  }
+
+  .tweeks-info-panel h3 {
+    color: #ffffff !important;
+  }
+
+  .tweeks-info-panel p {
+    color: #cccccc !important;
+  }
+
+  .tweeks-info-panel strong {
+    color: #ffffff !important;
+  }
+}
