@@ -49,6 +49,16 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
+      if (!canInjectContentScript(tab.url || '')) {
+        updateStatus('Error: Cannot analyze this page (restricted by browser)', 'error');
+        return;
+      }
+
+      console.log('Sending message to tab:', tab.id, 'URL:', tab.url);
+
+      // Check if content script is available by first injecting it if needed
+      await ensureContentScriptInjected(tab.id);
+
       // Send message to content script
       const response = (await chrome.tabs.sendMessage(tab.id, {
         action: 'analyzePage'
@@ -61,8 +71,59 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } catch (error) {
       console.error('Error analyzing page:', error);
-      updateStatus('Error: Could not analyze page', 'error');
+      if (error instanceof Error && error.message.includes('Could not establish connection')) {
+        updateStatus('Error: Content script not available. Try refreshing the page.', 'error');
+      } else {
+        updateStatus(`Error analyzing page: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error');
+      }
     }
+  }
+
+  async function ensureContentScriptInjected(tabId: number): Promise<void> {
+    try {
+      // Try to ping the content script first
+      await chrome.tabs.sendMessage(tabId, { action: 'ping' } as ChromeMessage);
+    } catch (error) {
+      console.log('Content script not responding, attempting injection...');
+      // If content script doesn't respond, inject it manually
+      try {
+        await chrome.scripting.executeScript({
+          target: { tabId },
+          files: ['dist/content/content.js']
+        });
+        console.log('Content script injected successfully');
+        // Wait a bit for the script to initialize
+        await new Promise(resolve => setTimeout(resolve, 100));
+      } catch (injectionError) {
+        console.error('Failed to inject content script:', injectionError);
+        throw new Error('Failed to inject content script. This page may not support extensions.');
+      }
+    }
+  }
+
+  function canInjectContentScript(url: string): boolean {
+    // Check if the URL allows content script injection
+    if (!url) return false;
+    
+    const restrictedProtocols = ['chrome://', 'chrome-extension://', 'edge://', 'moz-extension://'];
+    const restrictedDomains = ['chrome.google.com'];
+    
+    // Check protocols
+    if (restrictedProtocols.some(protocol => url.startsWith(protocol))) {
+      return false;
+    }
+    
+    // Check domains
+    try {
+      const urlObj = new URL(url);
+      if (restrictedDomains.includes(urlObj.hostname)) {
+        return false;
+      }
+    } catch {
+      return false;
+    }
+    
+    return true;
   }
 
   async function toggleFeature(): Promise<void> {
@@ -73,6 +134,14 @@ document.addEventListener('DOMContentLoaded', () => {
         updateStatus('Error: No active tab found', 'error');
         return;
       }
+
+      if (!canInjectContentScript(tab.url || '')) {
+        updateStatus('Error: Cannot use feature on this page (restricted by browser)', 'error');
+        return;
+      }
+
+      // Ensure content script is available
+      await ensureContentScriptInjected(tab.id);
 
       const response = (await chrome.tabs.sendMessage(tab.id, {
         action: 'toggleFeature'
@@ -85,7 +154,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } catch (error) {
       console.error('Error toggling feature:', error);
-      updateStatus('Error: Could not toggle feature', 'error');
+      if (error instanceof Error && error.message.includes('Could not establish connection')) {
+        updateStatus('Error: Content script not available. Try refreshing the page.', 'error');
+      } else {
+        updateStatus(`Error toggling feature: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error');
+      }
     }
   }
 

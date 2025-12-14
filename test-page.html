@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Page for Extension</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .button {
+            background: #007acc;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        .card {
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Test Page for Chrome Extension</h1>
+        
+        <p>This is a test page to verify the Chrome extension functionality. Use this page to test:</p>
+        
+        <ul>
+            <li>Content script injection</li>
+            <li>Page analysis functionality</li>
+            <li>Feature toggle functionality</li>
+            <li>Element highlighting</li>
+        </ul>
+        
+        <div class="card">
+            <h2>Sample Content</h2>
+            <p>This card contains some sample content to analyze.</p>
+            <button class="button">Sample Button 1</button>
+            <button class="button">Sample Button 2</button>
+        </div>
+        
+        <div class="card">
+            <h3>Form Elements</h3>
+            <form>
+                <input type="text" placeholder="Sample input" style="margin: 5px; padding: 8px;">
+                <select style="margin: 5px; padding: 8px;">
+                    <option>Option 1</option>
+                    <option>Option 2</option>
+                </select>
+                <button type="button" class="button">Submit</button>
+            </form>
+        </div>
+        
+        <div class="card">
+            <h3>Images and Links</h3>
+            <p>Here are some links and images to test analysis:</p>
+            <a href="#link1">Test Link 1</a> | 
+            <a href="#link2">Test Link 2</a> | 
+            <a href="#link3">Test Link 3</a>
+            
+            <div style="margin-top: 10px;">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzAwN2FjYyIvPgogIDx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SW1hZ2UgMTwvdGV4dD4KICA8L3N2Zz4=" alt="Test Image 1" style="margin: 5px;">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzI4YTc0NSIvPgogIDx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SW1hZ2UgMjwvdGV4dD4KICA8L3N2Zz4=" alt="Test Image 2" style="margin: 5px;">
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Instructions</h3>
+            <ol>
+                <li>Install the Chrome extension in developer mode</li>
+                <li>Open this page in Chrome</li>
+                <li>Click the extension icon to open the popup</li>
+                <li>Click "Analyze Current Page" to test page analysis</li>
+                <li>Click "Toggle Feature" to test element highlighting</li>
+                <li>Move your mouse over elements when the feature is enabled</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        console.log('Test page loaded successfully');
+        console.log('Elements count:', document.querySelectorAll('*').length);
+        console.log('Images count:', document.querySelectorAll('img').length);
+        console.log('Links count:', document.querySelectorAll('a').length);
+        console.log('Forms count:', document.querySelectorAll('form').length);
+        console.log('Scripts count:', document.querySelectorAll('script').length);
+    </script>
+</body>
+</html>

@@ -3,7 +3,7 @@
   "name": "Tweeks OSS Extension",
   "version": "1.0.0",
   "description": "A Chrome extension boilerplate with popup, content script, and background service worker",
-  "permissions": ["storage", "activeTab"],
+  "permissions": ["storage", "activeTab", "scripting"],
   "host_permissions": ["http://*/*", "https://*/*"],
   "action": {
     "default_popup": "popup/popup.html",

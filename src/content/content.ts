@@ -39,6 +39,10 @@ function handleMessage(
   console.log('Content script received message:', message);
 
   switch (message.action) {
+    case 'ping':
+      sendResponse({ success: true });
+      break;
+
     case 'analyzePage': {
       const analysis = analyzePage();
       sendResponse({ success: true, data: analysis });

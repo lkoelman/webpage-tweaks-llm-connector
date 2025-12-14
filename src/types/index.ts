@@ -61,7 +61,8 @@ export type ChromeMessage =
   | { action: 'getPageInfo'; data?: never }
   | { action: 'pageAnalyzed'; data: PageAnalysis }
   | { action: 'featureToggled'; enabled: boolean; url: string }
-  | { action: 'getExtensionInfo'; data?: never };
+  | { action: 'getExtensionInfo'; data?: never }
+  | { action: 'ping'; data?: never };
 
 // Storage keys
 export type StorageKey =
